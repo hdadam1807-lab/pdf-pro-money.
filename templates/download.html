@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head><meta charset="UTF-8"><title>تحميل الكتاب</title></head>
+<body style="text-align:center; padding:50px; font-family:sans-serif;">
+    <h2>يتم الآن تحضير رابط التحميل الخاص بك...</h2>
+
+    <div id="ad-space" style="margin:30px auto; min-height:250px; width:300px; border:2px dashed #eee; padding:20px;">
+        <p style="color:#999;">إعلان (سيظهر هنا بعد وضع الكود)</p>
+    </div>
+
+    <h3 id="timer" style="color:red;">يرجى الانتظار 15 ثانية...</h3>
+    
+    <a id="download-btn" href="/get_file/{{filename}}" 
+       style="display:none; background:#007bff; color:white; padding:20px 40px; text-decoration:none; border-radius:10px; font-size:20px;">
+       ✅ اضغط هنا لتحميل الكتاب
+    </a>
+
+    <script>
+        let seconds = 15;
+        let countdown = setInterval(() => {
+            seconds--;
+            document.getElementById('timer').innerText = "يرجى الانتظار " + seconds + " ثانية...";
+            if(seconds <= 0) {
+                clearInterval(countdown);
+                document.getElementById('timer').style.display = 'none';
+                document.getElementById('download-btn').style.display = 'inline-block';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
