@@ -1,31 +1,58 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
-<head><meta charset="UTF-8"><title>تحميل الكتاب</title></head>
-<body style="text-align:center; padding:50px; font-family:sans-serif;">
-    <h2>يتم الآن تحضير رابط التحميل الخاص بك...</h2>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحميل الملف - PDF Pro</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .download-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #2d3436; font-size: 24px; margin-bottom: 10px; }
+        p { color: #636e72; margin-bottom: 20px; }
+        .btn-download {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-download:hover { background-color: #219150; }
+        .footer-text { margin-top: 20px; font-size: 11px; color: #b2bec3; }
+    </style>
+</head>
+<body>
 
-    <div id="ad-space" style="margin:30px auto; min-height:250px; width:300px; border:2px dashed #eee; padding:20px;">
-        <p style="color:#999;">إعلان (سيظهر هنا بعد وضع الكود)</p>
+    <div class="download-container">
+        <h1>ملفك جاهز! 📥</h1>
+        <p>اضغط على الزر أدناه لبدء تحميل ملف الـ PDF الخاص بك.</p>
+        
+        <a href="{{ url_for('download_file', filename=filename) }}" class="btn-download">تحميل الآن</a>
+        
+        <div class="footer-text">
+            بواسطة PDF Pro Money
+        </div>
     </div>
 
-    <h3 id="timer" style="color:red;">يرجى الانتظار 15 ثانية...</h3>
-    
-    <a id="download-btn" href="/get_file/{{filename}}" 
-       style="display:none; background:#007bff; color:white; padding:20px 40px; text-decoration:none; border-radius:10px; font-size:20px;">
-       ✅ اضغط هنا لتحميل الكتاب
-    </a>
+    <script type='text/javascript' src='//pl25884412.effectivegatecpm.com/f5/69/62/f56962615acc1ee28106d348127ce1ad.js'></script>
 
-    <script>
-        let seconds = 15;
-        let countdown = setInterval(() => {
-            seconds--;
-            document.getElementById('timer').innerText = "يرجى الانتظار " + seconds + " ثانية...";
-            if(seconds <= 0) {
-                clearInterval(countdown);
-                document.getElementById('timer').style.display = 'none';
-                document.getElementById('download-btn').style.display = 'inline-block';
-            }
-        }, 1000);
-    </script>
 </body>
 </html>
